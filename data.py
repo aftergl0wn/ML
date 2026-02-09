@@ -22,17 +22,17 @@ def extract_data():
 def transform_data(df_train, df_test):
     df_train = df_train.dropna().drop_duplicates()
     df_test = df_test.dropna().drop_duplicates()
-    X_train = df_train[["x"]]
-    Y_train = df_train["y"]
-    X_test = df_test[["x"]]
-    Y_test = df_test["y"]
+    X_train = df_train.loc[:, ["x"]]
+    Y_train = df_train.loc[:, "y"]
+    X_test = df_test.loc[:, ["x"]]
+    Y_test = df_test.loc[:, "y"]
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
     return X_train_scaled, Y_train, X_test_scaled, Y_test
 
 
-def load_data(X_train, Y_train, X_test, Y_test):
+def save_data(X_train, Y_train, X_test, Y_test):
     train_final = pd.DataFrame(X_train, columns=["x_scaled"])
     train_final["target"] = Y_train.values
     test_final = pd.DataFrame(X_test, columns=["x_scaled"])
@@ -44,7 +44,7 @@ def load_data(X_train, Y_train, X_test, Y_test):
 def pipline():
     df_train, df_test = extract_data()
     X_train, Y_train, X_test, Y_test = transform_data(df_train, df_test)
-    load_data(X_train, Y_train, X_test, Y_test)
+    save_data(X_train, Y_train, X_test, Y_test)
 
 
 if __name__ == "__main__":
